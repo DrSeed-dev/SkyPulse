@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SkyPulse
 
-## Getting Started
+SkyPulse is a weather site for looking up any city and reading the forecast in one pass: what it feels like now, the next 24 hours, then the week ahead.
 
-First, run the development server:
+Live conditions come from [Open-Meteo](https://open-meteo.com/). There is no API key. Places you open are saved in this browser so you can jump back to them.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What you see
+
+1. Search a city, or pick a saved place.
+2. The hero shows the current temperature, condition, and “feels like.”
+3. Humidity, wind, and precipitation sit directly under that.
+4. The next 24 hours scroll sideways.
+5. The 7-day outlook and a 12-hour temperature trend sit side by side on a wide screen.
+
+The page background shifts with the weather: clear, cloud, fog, rain, snow, or storm.
+
+## Stack
+
+- [Next.js](https://nextjs.org/) App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Open-Meteo geocoding and forecast APIs
+
+## How the code is organized
+
+```
+app/                  page, layout, and global styles
+components/search/    city search
+components/weather/   current conditions, hourly, daily, trend
+components/favorites/ saved places
+components/ui/        shared card and loading skeleton
+hooks/                search, selection, and fetch state
+lib/api/              Open-Meteo calls, kept out of the UI
+lib/                  types, formatting, favorites, weather codes
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`lib/api/weather.ts` turns the raw forecast into the shapes the UI uses. `lib/weatherCodes.ts` is the only place that maps a weather code to a description and icon. Saved places live in `localStorage` under `skypulse:recent-locations` (five most recent).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run it locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+Other scripts:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint    # ESLint
+npm run build   # production build
+npm run start   # serve the production build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
+The app is a standard Next.js project and deploys on [Vercel](https://vercel.com/new) with no environment variables.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+From a machine that already has the Vercel CLI and is logged in:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npx vercel
+```
+
+Use `npx vercel --prod` when you want the production deployment.
+
+## Sensible next steps
+
+- Pull a fresh forecast for the last saved place when the page loads, so a refresh does not start empty.
+- Add unit tests around `transformForecast` and the date helpers.
+- Swap the emoji icons in `lib/weatherCodes.ts` for an icon set when you want a more custom look.

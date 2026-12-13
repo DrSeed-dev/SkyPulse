@@ -1,55 +1,47 @@
 import { getWeatherInfo } from "@/lib/weatherCodes";
 import { formatHour } from "@/lib/format";
+import { getUpcomingHours } from "@/lib/forecast";
+import { Card } from "@/components/ui/Card";
 import type { HourlyForecastItem } from "@/lib/types";
 
 interface HourlyForecastProps {
   hours: HourlyForecastItem[];
 }
 
-// Show the next 24 hours from now onward, not the whole 7-day hourly array
-function getUpcomingHours(hours: HourlyForecastItem[]): HourlyForecastItem[] {
-  const now = new Date();
-  const startIndex = hours.findIndex((h) => new Date(h.time) >= now);
-  const from = startIndex === -1 ? 0 : startIndex;
-  return hours.slice(from, from + 24);
-}
-
 export function HourlyForecast({ hours }: HourlyForecastProps) {
-  const upcoming = getUpcomingHours(hours);
+  const upcoming = getUpcomingHours(hours, 24);
 
   if (upcoming.length === 0) return null;
 
   return (
-    <section aria-label="Hourly forecast" className="w-full">
-      <h3 className="text-sm font-medium text-neutral-500 mb-2">
-        Hourly forecast
+    <Card as="section" label="Hourly forecast" className="px-4 py-4 sm:px-5">
+      <h3 className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-white/45">
+        Next 24 hours
       </h3>
-      <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1">
+      <div className="flex gap-2 overflow-x-auto pb-1">
         {upcoming.map((hour) => {
           const info = getWeatherInfo(hour.weatherCode);
           return (
             <div
               key={hour.time}
-              className="flex flex-col items-center gap-1 bg-white border border-neutral-200 rounded-xl px-3 py-3 min-w-[64px] shrink-0"
+              className="flex min-w-[72px] shrink-0 flex-col items-center gap-1 rounded-2xl bg-white/10 px-2 py-3"
             >
-              <span className="text-xs text-neutral-500">
-                {formatHour(hour.time)}
-              </span>
-              <span className="text-xl" aria-hidden="true">
+              <span className="text-xs text-white/55">{formatHour(hour.time)}</span>
+              <span className="text-2xl" aria-hidden="true">
                 {info.icon}
               </span>
-              <span className="text-sm font-medium text-neutral-900">
+              <span className="text-sm font-semibold text-white">
                 {Math.round(hour.temperature)}°
               </span>
-              {hour.precipitationProbability > 0 && (
-                <span className="text-xs text-blue-500">
-                  {hour.precipitationProbability}%
-                </span>
-              )}
+              <span className="text-[11px] text-sky-200/80">
+                {hour.precipitationProbability > 0
+                  ? `${hour.precipitationProbability}%`
+                  : "—"}
+              </span>
             </div>
           );
         })}
       </div>
-    </section>
+    </Card>
   );
 }

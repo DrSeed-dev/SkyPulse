@@ -5,26 +5,43 @@ import type { Location } from "@/lib/types";
 interface FavoritesListProps {
   locations: Location[];
   onSelect: (location: Location) => void;
+  onRemove: (id: number) => void;
 }
 
-export function FavoritesList({ locations, onSelect }: FavoritesListProps) {
+export function FavoritesList({
+  locations,
+  onSelect,
+  onRemove,
+}: FavoritesListProps) {
   if (locations.length === 0) return null;
 
   return (
-    <section aria-label="Recent locations" className="w-full max-w-md">
-      <h3 className="text-sm font-medium text-neutral-500 mb-2">
-        My Locations
-      </h3>
+    <section aria-label="Recent locations" className="w-full">
+      <h2 className="mb-2 text-xs font-medium uppercase tracking-[0.22em] text-white/45">
+        Saved places
+      </h2>
       <div className="flex flex-wrap gap-2">
         {locations.map((location) => (
-          <button
+          <div
             key={location.id}
-            type="button"
-            onClick={() => onSelect(location)}
-            className="text-sm px-3 py-1.5 rounded-full bg-white border border-neutral-200 hover:bg-neutral-50 transition text-neutral-700"
+            className="inline-flex items-center rounded-full border border-white/15 bg-white/10"
           >
-            {location.name}
-          </button>
+            <button
+              type="button"
+              onClick={() => onSelect(location)}
+              className="py-1.5 pl-3 pr-1 text-sm text-white/90 transition hover:text-white"
+            >
+              {location.name}
+            </button>
+            <button
+              type="button"
+              onClick={() => onRemove(location.id)}
+              aria-label={`Remove ${location.name}`}
+              className="px-2 py-1.5 text-sm leading-none text-white/45 transition hover:text-white"
+            >
+              ×
+            </button>
+          </div>
         ))}
       </div>
     </section>

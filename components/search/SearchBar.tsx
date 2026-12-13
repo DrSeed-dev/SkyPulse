@@ -22,20 +22,28 @@ export function SearchBar({ onSearch, isLoading }: SearchBarProps) {
       <label htmlFor="city-search" className="sr-only">
         Search for a city
       </label>
-      <div className="flex items-center gap-2 bg-white border border-neutral-200 rounded-xl px-4 py-2.5 shadow-sm focus-within:ring-2 focus-within:ring-neutral-900 transition">
+      <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3 py-2 shadow-sm backdrop-blur-xl transition focus-within:border-sky-300/60 focus-within:ring-2 focus-within:ring-sky-300/40">
+        <svg
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+          className="ml-1 h-4 w-4 shrink-0 text-sky-100/70"
+        >
+          <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M12.5 12.5 17 17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
         <input
           id="city-search"
           type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Search for a city..."
-          className="flex-1 outline-none bg-transparent text-neutral-900 placeholder:text-neutral-400"
+          placeholder="Search any city"
+          className="flex-1 bg-transparent py-1.5 text-sm text-white outline-none placeholder:text-white/40"
           autoComplete="off"
         />
         <button
           type="submit"
           disabled={isLoading || value.trim().length < 2}
-          className="text-sm font-medium px-3 py-1.5 rounded-lg bg-neutral-900 text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-neutral-800 transition"
+          className="rounded-xl bg-white px-3.5 py-1.5 text-sm font-medium text-slate-950 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isLoading ? "Searching…" : "Search"}
         </button>

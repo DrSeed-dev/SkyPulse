@@ -20,3 +20,19 @@ export function formatDateShort(isoDate: string): string {
   const date = new Date(isoDate);
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
+
+export function formatObservationTime(isoTime: string): string {
+  const date = new Date(isoTime);
+  return date.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+}
+
+const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] as const;
+
+export function windDirectionLabel(degrees: number): string {
+  const index = Math.round(degrees / 45) % 8;
+  return COMPASS[index];
+}

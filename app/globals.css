@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
@@ -12,15 +12,64 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.sky-shell {
+  background:
+    radial-gradient(900px 420px at 15% -10%, var(--sky-glow), transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, var(--sky-glow-2), transparent 55%),
+    linear-gradient(180deg, var(--sky-top), var(--sky-bottom) 70%);
+}
+
+.sky-shell[data-mood="idle"] {
+  --sky-top: #0b1733;
+  --sky-bottom: #020617;
+  --sky-glow: rgba(56, 189, 248, 0.28);
+  --sky-glow-2: rgba(99, 102, 241, 0.22);
+}
+
+.sky-shell[data-mood="clear"] {
+  --sky-top: #12315f;
+  --sky-bottom: #1a1033;
+  --sky-glow: rgba(251, 191, 36, 0.38);
+  --sky-glow-2: rgba(56, 189, 248, 0.28);
+}
+
+.sky-shell[data-mood="cloud"] {
+  --sky-top: #1e293b;
+  --sky-bottom: #0f172a;
+  --sky-glow: rgba(148, 163, 184, 0.28);
+  --sky-glow-2: rgba(56, 189, 248, 0.16);
+}
+
+.sky-shell[data-mood="fog"] {
+  --sky-top: #334155;
+  --sky-bottom: #0f172a;
+  --sky-glow: rgba(226, 232, 240, 0.22);
+  --sky-glow-2: rgba(148, 163, 184, 0.16);
+}
+
+.sky-shell[data-mood="rain"] {
+  --sky-top: #0c2340;
+  --sky-bottom: #04101f;
+  --sky-glow: rgba(14, 165, 233, 0.32);
+  --sky-glow-2: rgba(30, 64, 175, 0.28);
+}
+
+.sky-shell[data-mood="snow"] {
+  --sky-top: #1e3a5f;
+  --sky-bottom: #0b1220;
+  --sky-glow: rgba(224, 242, 254, 0.32);
+  --sky-glow-2: rgba(186, 230, 253, 0.18);
+}
+
+.sky-shell[data-mood="storm"] {
+  --sky-top: #1e1b4b;
+  --sky-bottom: #020617;
+  --sky-glow: rgba(167, 139, 250, 0.34);
+  --sky-glow-2: rgba(244, 63, 94, 0.16);
 }
